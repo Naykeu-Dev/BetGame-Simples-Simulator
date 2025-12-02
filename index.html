@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BetSim - Projeto Acadêmico</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <div id="login-screen">
+            <h1>🦁 BetSim</h1>
+            <p>Entre e ganhe <strong>R$ 25,00</strong> de bônus!</p>
+            <input type="text" id="username" placeholder="Digite seu nome de usuário">
+            <button onclick="fazerLogin()">Continuar</button>
+        </div>
+
+        <div id="deposit-screen" class="hidden">
+            <h1>🚨 Depósito Obrigatório</h1>
+            <p>Olá, <span id="deposit-user-name" style="color: #00ff88;"></span>!</p>
+            <p>Para ativar seu bônus de **R$ 25,00** e começar a jogar, você deve depositar um mínimo de **R$ 10,00**.</p>
+            
+            <div class="saldo-box">Total após depósito: R$ <span id="deposit-future-saldo">35.00</span></div>
+            
+            <button onclick="realizarPrimeiroDeposito(10)">DEPOSITAR R$ 10,00 (PIX Simulado)</button>
+            <button class="btn-sair" onclick="sair()">Voltar ao Login</button>
+        </div>
+
+        <div id="game-screen" class="hidden">
+            <header>
+                <span id="display-name">Jogador</span>
+                <div class="saldo-box">R$ <span id="display-saldo">0.00</span></div>
+            </header>
+
+            <div class="game-area">
+                <div class="roleta-box">
+                    <div id="slot-container" class="slot-container">
+                        <div class="slot-item" id="slot-1">?</div>
+                        <div class="slot-item" id="slot-2">?</div>
+                        <div class="slot-item" id="slot-3">?</div>
+                    </div>
+                </div>
+
+                <div class="controles">
+                    <p>Sua Aposta:</p>
+                    <input type="number" id="valor-aposta" placeholder="Valor" min="1">
+                    <button id="btn-apostar" onclick="apostar()">GIRAR ROLETA</button>
+                </div>
+
+                <p id="msg-status" class="status"></p>
+            </div>
+
+            <div class="ranking-container">
+                <h2>🏆 Ranking Global (Top 10)</h2>
+                <div id="ranking-list">
+                    </div>
+            </div>
+
+            <footer>
+                <p class="info-saque">Saque mínimo: R$ 100,00</p>
+                
+                <div class="footer-actions">
+                    <button class="btn-saque" onclick="promptForWithdrawal()">SACAR</button>
+                    <button class="btn-depositar" onclick="promptForAdditionalDeposit()">DEPOSITAR MAIS</button>
+                </div>
+                
+                <button class="btn-sair" onclick="sair()">Sair</button>
+            </footer>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

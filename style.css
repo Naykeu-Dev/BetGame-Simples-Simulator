@@ -1,0 +1,219 @@
+body {
+    background-color: #0f1923; 
+    font-family: 'Arial', sans-serif;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.container {
+    background-color: #1c2530;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
+    width: 350px; /* Largura padrão para desktop/telas médias */
+    text-align: center;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Elementos de Login */
+h1 { color: #00ff88; margin-bottom: 10px; }
+input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: none;
+    background: #2a3b4c;
+    color: white;
+    font-size: 16px;
+}
+
+/* Botão Principal */
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    background-color: #00ff88;
+    color: #0f1923;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+    margin-top: 10px; 
+}
+button:hover { background-color: #00cc6a; }
+
+/* Dashboard */
+.saldo-box {
+    font-size: 24px;
+    color: #ffcc00; 
+    font-weight: bold;
+    margin: 15px 0;
+    border: 1px solid #ffcc00;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+/* --- Melhorias na Roleta/Slot --- */
+.roleta-box {
+    background: #0f1923;
+    height: 80px; 
+    padding: 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 20px 0;
+    border-radius: 10px;
+    border: 2px solid #3d4f64; 
+    box-shadow: inset 0 0 10px rgba(0, 255, 136, 0.15); 
+    overflow: hidden; 
+}
+
+.slot-container {
+    display: flex;
+    gap: 5px; 
+}
+
+.slot-item {
+    width: 60px;
+    height: 60px;
+    line-height: 60px;
+    background-color: #2a3b4c;
+    border-radius: 5px;
+    color: #ffcc00; 
+    font-size: 32px;
+    font-weight: bold;
+    text-align: center;
+    box-shadow: 0 0 5px rgba(255, 204, 0, 0.3); 
+    transition: transform 0.1s linear; 
+}
+
+.status { min-height: 20px; font-weight: bold; margin-top: 10px; }
+
+/* --- AÇÕES DO RODAPÉ (SAQUE E DEPÓSITO) --- */
+.footer-actions {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.footer-actions button {
+    width: 50%; /* Faz com que os dois botões dividam a largura */
+}
+
+/* Botão Saque */
+.btn-saque {
+    background-color: #ffcc00;
+    color: #000;
+}
+.btn-saque:hover { background-color: #e6b800; }
+
+/* Botão Depositar Mais */
+.btn-depositar {
+    background-color: #0084ff; 
+    color: white;
+}
+.btn-depositar:hover {
+    background-color: #006ddb;
+}
+
+.btn-sair {
+    background-color: transparent;
+    border: 1px solid #555;
+    color: #777;
+    margin-top: 10px;
+    font-size: 12px;
+}
+
+.info-saque { font-size: 12px; color: #888; margin-bottom: 5px;}
+
+/* Estilos do Ranking */
+.ranking-container {
+    margin-top: 30px;
+    padding: 10px;
+    background-color: #2a3b4c;
+    border-radius: 8px;
+    text-align: left;
+}
+.ranking-container h2 {
+    text-align: center;
+    color: #ffcc00; 
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+.ranking-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #3d4f64;
+    font-size: 14px;
+}
+.ranking-item:last-child { border-bottom: none; }
+.ranking-nome {
+    flex-grow: 1; 
+    margin-left: 10px;
+    font-weight: normal;
+}
+.ranking-saldo { color: #00ff88; font-weight: bold; }
+.top-3 { font-weight: bold; color: #ffcc00; }
+.top-3 .ranking-saldo { color: #ffcc00; }
+
+/* Animação do Slot (simulando a rolagem vertical) */
+@keyframes spin-roulette {
+    from { transform: translateY(0); }
+    to { transform: translateY(-300%); } 
+}
+
+.spinning .slot-item {
+    animation: spin-roulette 0.05s linear infinite;
+    transition: transform 3s cubic-bezier(0.2, 0.8, 0.2, 1); 
+}
+
+/* ==================================== */
+/* RESPONSIVIDADE MÓBILE       */
+/* ==================================== */
+
+@media (max-width: 600px) {
+    body {
+        /* Remove o height: 100vh para permitir rolagem no mobile se necessário */
+        height: auto; 
+        padding: 20px 0;
+    }
+    
+    .container {
+        /* Usa 95% da tela, sem largura fixa */
+        width: 95%; 
+        max-width: 100%;
+        margin: 0 10px;
+        padding: 1rem;
+    }
+    
+    .slot-item {
+        width: 50px;
+        height: 50px;
+        line-height: 50px;
+        font-size: 28px;
+    }
+    
+    .roleta-box {
+        height: 70px;
+    }
+
+    .footer-actions {
+        flex-direction: column; /* Faz com que os botões de saque/depósito fiquem um abaixo do outro */
+        gap: 5px;
+    }
+
+    .footer-actions button {
+        width: 100%; /* Ocupa a largura total no mobile */
+    }
+}
+
